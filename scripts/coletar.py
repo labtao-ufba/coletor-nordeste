@@ -13,10 +13,14 @@ import json, gzip, time, sys, pathlib, urllib.request, urllib.parse, datetime as
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 EST = json.loads((RAIZ / "scripts" / "estacoes.json").read_text(encoding="utf-8"))
-COMUM = {"timezone": "GMT", "past_days": 2, "forecast_days": 3}
+COMUM = {"timezone": "GMT", "past_days": 2, "forecast_days": 10}   # 10 dias desde 21/12/2026 (antes, 3)
 MAR = ("sea_level_height_msl,ocean_current_velocity,ocean_current_direction,"
        "wave_height,wave_direction,wave_period,sea_surface_temperature")
 ATM = "wind_speed_10m,wind_direction_10m,pressure_msl"
+# Rodada dos modelos marinhos (metadados da Open-Meteo): permite calcular o horizonte de cada previsão.
+RODADAS = {"correntes_nivel": "meteofrance_currents", "ondas": "meteofrance_wave",
+           "tsm": "meteofrance_sea_surface_temperature"}
+META = "https://marine-api.open-meteo.com/data/{}/static/meta.json"
 
 def get(url, params, tentativas=3):
     q = urllib.parse.urlencode(params, safe=",")
@@ -29,11 +33,23 @@ def get(url, params, tentativas=3):
             erro = e; time.sleep(10 * (k + 1))
     raise erro
 
+def rodadas():
+    """Metadados da última rodada de cada modelo. Uma falha aqui não impede a coleta."""
+    r = {}
+    for nome, modelo in RODADAS.items():
+        try:
+            with urllib.request.urlopen(META.format(modelo), timeout=30) as f:
+                r[nome] = {"modelo": modelo, **json.load(f)}
+        except Exception as e:
+            r[nome] = {"modelo": modelo, "erro": str(e)}
+    return r
+
 def main():
     agora = dt.datetime.now(dt.timezone.utc)
     lat = ",".join(str(e["lat"]) for e in EST); lon = ",".join(str(e["lon"]) for e in EST)
     out = {"coletado_utc": agora.strftime("%Y-%m-%dT%H:%MZ"), "fonte": "Open-Meteo (CC BY 4.0)",
            "parametros": COMUM, "estacoes": EST}
+    out["rodadas"] = rodadas()
     falhas = []
     try:
         out["mar"] = get("https://marine-api.open-meteo.com/v1/marine",
