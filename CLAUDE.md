@@ -5,7 +5,7 @@ Arquivo automático, a cada 3 h, das previsões abertas de nível do mar, corren
 ## Arquivos
 
 - `scripts/estacoes.json`: estações (id, nome, UF, lat, lon, tipo de costa). Aratu é estação de controle, abaixo da resolução do modelo.
-- `scripts/coletar.py`: chama a API marinha (`cell_selection=sea`) e a de previsão em UTC, com 2 dias passados e 3 futuros, e grava a resposta **bruta e sem alterações** em `data/AAAA/MM/AAAA-MM-DDTHHMMZ.json.gz`.
+- `scripts/coletar.py`: chama a API marinha (`cell_selection=sea`) e a de previsão em UTC, com 2 dias passados e 10 de previsão (3 até 21/12/2026) e os metadados da rodada em `rodadas`, e grava a resposta **bruta e sem alterações** em `data/AAAA/MM/AAAA-MM-DDTHHMMZ.json.gz`.
 - `scripts/ler.py <id>`: monta CSV de nível do mar de uma estação, mantendo para cada hora a coleta mais recente.
 - `.github/workflows/coletar.yml`: cron "41 */3 * * *".
 

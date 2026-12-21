@@ -12,7 +12,11 @@ A API escolhe a célula de mar mais próxima de cada ponto (`cell_selection=sea`
 
 ## Arquivo
 
-`data/AAAA/MM/AAAA-MM-DDTHHMMZ.json.gz`, uma coleta por arquivo, com a resposta bruta da API sem alterações. Tempo em UTC. Cada coleta traz os 2 dias anteriores e os 3 seguintes, o que permite estudar o erro por horizonte de previsão.
+`data/AAAA/MM/AAAA-MM-DDTHHMMZ.json.gz`, uma coleta por arquivo, com a resposta bruta da API sem alterações. Tempo em UTC. Cada coleta traz os 2 dias anteriores e a previsão de 10 dias (contando o dia da coleta), o que permite estudar o erro por horizonte de previsão. O campo `rodadas` guarda os metadados da última rodada de cada modelo marinho: `last_run_initialisation_time` é a hora de referência da rodada, em segundos Unix (UTC).
+
+### Mudanças na coleta
+
+- **21/12/2026:** a previsão passou de 3 para 10 dias e o campo `rodadas` foi acrescentado. As coletas anteriores não mudaram: têm 3 dias e não têm esse campo. Para saber o alcance de cada arquivo, leia `parametros.forecast_days`.
 
 Exemplo de leitura: `python scripts/ler.py cabedelo > cabedelo.csv`
 
