@@ -1,0 +1,15 @@
+[
+ {"id":"fortaleza","nome":"Fortaleza (Mucuripe)","uf":"CE","lat":-3.70,"lon":-38.47,"tipo":"porto, costa aberta"},
+ {"id":"pecem","nome":"Pecém","uf":"CE","lat":-3.53,"lon":-38.80,"tipo":"terminal offshore, costa aberta"},
+ {"id":"areia-branca","nome":"Areia Branca (Termisa)","uf":"RN","lat":-4.82,"lon":-37.03,"tipo":"terminal offshore, plataforma larga"},
+ {"id":"natal","nome":"Natal (barra do Potengi)","uf":"RN","lat":-5.75,"lon":-35.19,"tipo":"estuário"},
+ {"id":"cabedelo","nome":"Cabedelo (barra do Paraíba)","uf":"PB","lat":-6.96,"lon":-34.81,"tipo":"estuário"},
+ {"id":"recife","nome":"Recife (porto)","uf":"PE","lat":-8.05,"lon":-34.86,"tipo":"costa com recifes, estuário"},
+ {"id":"suape","nome":"Suape","uf":"PE","lat":-8.40,"lon":-34.94,"tipo":"porto atrás de recife"},
+ {"id":"maceio","nome":"Maceió (Jaraguá)","uf":"AL","lat":-9.69,"lon":-35.72,"tipo":"costa aberta, perto do complexo lagunar"},
+ {"id":"aracaju","nome":"Aracaju (barra do Sergipe)","uf":"SE","lat":-10.97,"lon":-37.02,"tipo":"estuário"},
+ {"id":"barra-coqueiros","nome":"Barra dos Coqueiros (TMIB)","uf":"SE","lat":-10.84,"lon":-36.91,"tipo":"terminal offshore, costa aberta"},
+ {"id":"salvador","nome":"Salvador (porto)","uf":"BA","lat":-12.96,"lon":-38.52,"tipo":"baía semifechada, entrada"},
+ {"id":"aratu","nome":"Aratu (interior da BTS)","uf":"BA","lat":-12.80,"lon":-38.50,"tipo":"baía interna, abaixo da resolução do modelo"},
+ {"id":"ilheus","nome":"Ilhéus (Malhado)","uf":"BA","lat":-14.78,"lon":-39.02,"tipo":"porto, costa aberta"}
+]
